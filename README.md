@@ -1,124 +1,504 @@
-# StayScape
+# 🏡 StayScape
 
-**Discover places worth staying.**
+> **Discover places worth staying.**
 
-StayScape is a full-stack travel and accommodation discovery platform built with Node.js, Express, MongoDB/Mongoose and EJS. It started as a CRUD listing project and has been upgraded into a portfolio-ready application with authentication, authorization, reviews, favorites, search, filtering, pagination, image galleries, maps and production hardening.
+StayScape is a full-stack travel and accommodation platform where users can discover beautiful stays, search and filter properties, save favorites, view detailed listings, write reviews, and create their own stays.
 
-## Highlights
+The project is built with **Node.js, Express.js, MongoDB, EJS, and Cloudinary**, with a strong focus on clean UI, authentication, image management, security, and practical full-stack functionality.
 
-- Responsive editorial-style travel UI
-- User signup/login/logout with secure password hashing
-- Database-backed sessions with HttpOnly cookies
-- Owner-only listing management
-- Search, category filters, price filters, sorting and pagination
-- Saved stays / favorites
-- Reviews with 1–5 star ratings and ownership controls
-- Multiple listing images via Cloudinary, with URL-image fallback
-- Listing image gallery
-- Interactive Leaflet + OpenStreetMap maps
-- Destination geocoding through Nominatim
-- Helmet security headers, rate limiting, request IDs and compression
-- CSRF protection for authenticated state-changing requests
-- Production-safe error responses
-- `/health` deployment endpoint
-- Automated Node.js test suite and project smoke tests
-- Render deployment blueprint and Dockerfile
-- Simple developer profile for Kunal Sonawane
+---
 
-## Tech stack
+## 🌐 Project
 
-**Frontend:** EJS, HTML5, CSS3, Leaflet
+**GitHub:**  
+https://github.com/kunal-sonawane/StayScape
 
-**Backend:** Node.js, Express.js
+**Live Demo:**  
+Coming soon
 
-**Database:** MongoDB, Mongoose
+---
 
-**Authentication:** custom database-backed sessions, Node.js crypto/scrypt
+## ✨ Features
 
-**Storage:** Cloudinary for direct image uploads; remote image URLs are also supported
+### 🏠 Explore Stays
 
-**Security:** Helmet, rate limiting, CSRF tokens, secure cookies, input validation/sanitization
+- Browse available stays
+- Beautiful responsive listing cards
+- View detailed property information
+- Explore different stay categories
+- Location and country information
+- Price per night
+- Responsive design for desktop, tablet, and mobile
 
-## Local setup
+### 🔎 Search & Filtering
 
-1. Clone or extract the project.
-2. Copy `.env.example` to `.env`.
-3. Add your MongoDB Atlas connection string and a strong `SESSION_SECRET`.
-4. Optional: add Cloudinary credentials for direct image uploads.
-5. Install dependencies:
+Search stays by:
+
+- Title
+- Location
+- Country
+
+Filter by:
+
+- Category
+- Minimum price
+- Maximum price
+
+Sort by:
+
+- Price: Low to High
+- Price: High to Low
+
+Includes pagination for a better browsing experience.
+
+### ❤️ Favorites
+
+Authenticated users can:
+
+- Save favorite stays
+- Remove saved stays
+- View their saved properties
+- Manage favorites from their account
+
+### 👤 Authentication
+
+StayScape includes:
+
+- User registration
+- Login
+- Logout
+- Session-based authentication
+- Protected routes
+- User-specific listings
+- User-specific favorites
+- Secure password handling
+
+### 🏡 Create & Manage Stays
+
+Authenticated users can create their own listings with:
+
+- Property title
+- Description
+- Location
+- Country
+- Price
+- Category
+- Multiple property images
+
+Listing owners can also manage their own listings.
+
+### ☁️ Cloudinary Image Management
+
+StayScape uses **Cloudinary** for property image storage.
+
+Features include:
+
+- Multiple image uploads
+- Cloud-based image storage
+- Image optimization
+- Image delivery through Cloudinary
+- Image management when listings are updated or removed
+
+### ⭐ Reviews
+
+Users can:
+
+- Add reviews to listings
+- View reviews
+- Manage their own reviews
+- Provide ratings for stays
+
+### 🗺️ Location & Maps
+
+StayScape includes location functionality using:
+
+- Leaflet
+- OpenStreetMap
+- Location coordinates
+- Interactive property locations
+
+### 🛡️ Security
+
+The application includes:
+
+- Protected routes
+- Authentication middleware
+- CSRF protection
+- Input sanitization
+- Secure session handling
+- Security headers
+- Rate limiting
+- Environment variables for secrets
+- Centralized error handling
+- Safe production error responses
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- EJS
+
+### Backend
+
+- Node.js
+- Express.js
+
+### Database
+
+- MongoDB
+- Mongoose
+
+### Image Management
+
+- Cloudinary
+
+### Maps
+
+- Leaflet
+- OpenStreetMap
+
+### Security
+
+- Express sessions
+- Password hashing
+- CSRF protection
+- Input sanitization
+- Rate limiting
+- Security headers
+
+### Development
+
+- Git
+- GitHub
+- VS Code
+- npm
+
+### Deployment
+
+- Docker
+- Render configuration
+
+---
+
+## 🏗️ Project Structure
+
+```text
+StayScape/
+│
+├── app.js
+├── package.json
+├── package-lock.json
+├── Dockerfile
+├── Procfile
+├── render.yaml
+├── SECURITY.md
+├── README.md
+│
+├── models/
+│   ├── listing.js
+│   ├── user.js
+│   └── review.js
+│
+├── middleware/
+│   └── ...
+│
+├── utils/
+│   └── ...
+│
+├── views/
+│   ├── listings/
+│   ├── partials/
+│   └── ...
+│
+├── public/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── tests/
+├── docs/
+├── init/
+│
+└── Screenshots of project/
+```
+
+---
+
+## 🔄 Application Architecture
+
+```text
+                    ┌──────────────────┐
+                    │      User        │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │  StayScape UI    │
+                    │   EJS + CSS + JS │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │   Express.js     │
+                    │     Server       │
+                    └────────┬─────────┘
+                             │
+             ┌───────────────┼────────────────┐
+             │               │                │
+             ▼               ▼                ▼
+       Authentication    Listings        Favorites
+             │               │                │
+             └───────────────┼────────────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │     MongoDB      │
+                    │    + Mongoose    │
+                    └──────────────────┘
+
+Property Images
+       │
+       ▼
+  ┌─────────────┐
+  │  Cloudinary │
+  └─────────────┘
+```
+
+---
+
+## 📸 Screenshots
+
+The project screenshots are available in:
+
+```text
+Screenshots of project/
+```
+
+The screenshots showcase:
+
+- 🏠 StayScape homepage
+- 🏡 Explore stays
+- 🔎 Search and filtering
+- 📄 Listing details
+- ➕ Create a stay
+- ☁️ Cloudinary image uploads
+- ❤️ Favorites
+- 🔐 Login and registration
+- 👨‍💻 Developer section
+- 📱 Responsive interface
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- MongoDB / MongoDB Atlas
+- Cloudinary account
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kunal-sonawane/StayScape.git
+```
+
+### 2. Open the project
+
+```bash
+cd StayScape
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-6. Seed the sample stays:
+### 4. Configure environment variables
+
+Create a `.env` file in the project root.
+
+Example:
+
+```env
+MONGO_URL=your_mongodb_connection_string
+PORT=8080
+SESSION_SECRET=your_session_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+> ⚠️ Never commit your `.env` file or expose your MongoDB and Cloudinary credentials.
+
+### 5. Seed sample data
 
 ```bash
 npm run seed
 ```
 
-7. Start the application:
+### 6. Start the application
 
 ```bash
 npm start
 ```
 
-Open `http://localhost:8080`.
+Open:
 
-## Cloudinary setup
-
-Direct file uploads require these environment variables:
-
-```env
-CLOUDINARY_CLOUD_NAME=...
-CLOUDINARY_API_KEY=...
-CLOUDINARY_API_SECRET=...
-CLOUDINARY_FOLDER=stayscape/listings
+```text
+http://localhost:8080
 ```
 
-If these are not configured, users can still publish a listing using a normal HTTPS image URL.
+---
 
-## MongoDB Atlas
+## ☁️ Cloudinary Image Flow
 
-Use a database name such as `stayscape` in your Atlas connection string:
+StayScape uses Cloudinary to store property images.
 
-```env
-MONGO_URL=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/stayscape?retryWrites=true&w=majority
+```text
+User selects images
+        │
+        ▼
+StayScape Server
+        │
+        ▼
+Cloudinary
+        │
+        ▼
+Image URL
+        │
+        ▼
+MongoDB
+        │
+        ▼
+StayScape Listing
 ```
 
-Never commit `.env` or database credentials.
+This keeps image storage separate from the application server and provides reliable cloud-based image delivery.
 
-## Testing
+---
 
-Run syntax checks:
+## 🔐 Environment Variables
 
-```bash
-npm run check
-```
+Sensitive configuration is stored outside the source code.
 
-Run tests:
+The application uses environment variables for:
+
+- MongoDB connection
+- Session secret
+- Cloudinary Cloud Name
+- Cloudinary API Key
+- Cloudinary API Secret
+- Application configuration
+
+The `.env` file is excluded from Git using `.gitignore`.
+
+---
+
+## 🧪 Testing
+
+Automated tests are included in the project.
+
+Run:
 
 ```bash
 npm test
 ```
 
-## Production deployment
+---
 
-The repository includes `render.yaml` for Render and a production `Dockerfile`.
+## 🚀 Deployment
 
-For Render, configure `MONGO_URL`, `SESSION_SECRET` and the optional Cloudinary credentials as environment variables. The platform can use `/health` as the health check.
+StayScape includes deployment configuration for cloud hosting.
 
-## Architecture and routes
+Deployment-related files include:
 
-See:
+```text
+Dockerfile
+Procfile
+render.yaml
+```
 
-- `docs/ARCHITECTURE.md`
-- `docs/API.md`
+The application can be deployed to a Node.js-compatible hosting platform such as Render.
 
-## Developer
+---
 
-Built by **Kunal Sonawane**, Full Stack Developer, Pune, Maharashtra, India.
+## 📚 What I Learned
 
-- GitHub: https://github.com/kunal-sonawane
-- LinkedIn: https://linkedin.com/in/kunalsonawane
-- Email: kunalsonawane2002@gmail.com
+Building StayScape helped strengthen my practical understanding of:
+
+- Node.js backend development
+- Express.js
+- MongoDB and Mongoose
+- EJS templating
+- Authentication and authorization
+- Session management
+- CRUD operations
+- Cloudinary integration
+- Image upload and management
+- Search and filtering
+- Pagination
+- Favorites
+- Reviews
+- Maps and location functionality
+- Security middleware
+- Error handling
+- Git and GitHub
+- Deployment configuration
+
+---
+
+## 🔮 Future Improvements
+
+Potential future improvements include:
+
+- 🏨 Booking and reservation system
+- 💳 Payment integration
+- 📧 Email notifications
+- 📊 Host analytics dashboard
+- 🤖 Personalized stay recommendations
+- 👨‍💼 Admin dashboard
+- 🔔 Real-time notifications
+- 🌍 Advanced location-based discovery
+
+---
+
+## 👨‍💻 Developer
+
+### Kunal Sonawane
+
+**Full Stack Developer**
+
+Building modern web applications with:
+
+`Node.js` · `Express.js` · `MongoDB` · `JavaScript` · `React.js`
+
+### Connect
+
+**GitHub:**  
+https://github.com/kunal-sonawane
+
+**LinkedIn:**  
+https://linkedin.com/in/kunalsonawane
+
+---
+
+## 📄 License
+
+This project is created for learning, portfolio, and demonstration purposes.
+
+---
+
+<p align="center">
+  Built with ❤️ by <strong>Kunal Sonawane</strong>
+</p>
