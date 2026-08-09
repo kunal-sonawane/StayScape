@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Meet the developer behind StayScape.">
+  <title>Developer — StayScape</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="about-page">
+    <section class="developer-hero simple-developer">
+      <div class="developer-photo-wrap">
+        <img class="developer-avatar big developer-photo" src="<%= developer.photo %>" alt="Kunal Sonawane">
+      </div>
+      <div>
+        <span class="eyebrow">THE DEVELOPER</span>
+        <h1>Hi, I’m Kunal.<br><em>I built StayScape.</em></h1>
+        <p class="lead"><%= developer.summary %></p>
+        <p class="developer-location">📍 <%= developer.location %></p>
+        <div class="developer-actions">
+          <a class="btn primary" href="<%= developer.github %>" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn secondary" href="<%= developer.linkedin %>" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="simple-developer-card">
+      <div>
+        <span class="eyebrow">ABOUT THE DEVELOPER</span>
+        <h2><%= developer.name %></h2>
+        <p><%= developer.title %> · MERN Stack · Node.js · React.js</p>
+      </div>
+      <div class="simple-developer-links">
+        <a href="mailto:<%= developer.email %>"><%= developer.email %></a>
+        <a href="<%= developer.github %>" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="<%= developer.linkedin %>" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

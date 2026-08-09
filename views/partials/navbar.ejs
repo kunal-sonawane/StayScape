@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="/listings"><span class="brand-mark">S</span><span>StayScape</span></a>
+    <div class="nav-links">
+      <a href="/listings">Explore</a>
+      <% if (currentUser) { %>
+        <a href="/favorites">♡ Saved</a>
+        <a href="/listings/new">+ Host a stay</a>
+        <form action="/logout" method="POST" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>">
+          <button class="nav-ghost">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a class="nav-create" href="/signup">Get started</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+<% if (flash && flash.length) { %>
+  <div class="flash-wrap">
+    <% flash.forEach(message => { %><div class="flash"><%= message %></div><% }) %>
+  </div>
+<% } %>

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: stayscape
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: DEVELOPER_EMAIL
+        value: kunalsonawane2002@gmail.com
+      - key: DEVELOPER_PHONE
+        value: +91-8390622685
+      - key: DEVELOPER_GITHUB
+        value: https://github.com/kunal-sonawane
+      - key: DEVELOPER_LINKEDIN
+        value: https://linkedin.com/in/kunalsonawane

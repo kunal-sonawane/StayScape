@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discover beautiful stays and unforgettable destinations with StayScape.">
+  <meta name="theme-color" content="#17211e"><title>StayScape — Discover places worth staying</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('../partials/navbar') %>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR NEXT ESCAPE STARTS HERE</span>
+    <h1>Find a stay you'll <em>never forget.</em></h1>
+    <p>Discover beautiful homes, cabins, villas and hidden gems — all in one thoughtfully designed place.</p>
+    <form class="search" action="/listings" method="GET">
+      <span class="search-icon">⌕</span><input name="search" value="<%= search %>" placeholder="Search destinations, stays or countries" aria-label="Search destinations, stays or countries"><button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="hero-art"><div class="hero-orbit"></div><div class="hero-card"><span>✦</span><strong>Beautiful places</strong><small>Curated for your next journey</small></div></div>
+</section>
+<section class="listing-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">EXPLORE</span><h2><%= search || category ? 'Places made for your trip' : 'Stays worth discovering' %></h2></div><span class="count"><%= total %> stays</span>
+  </div>
+  <div class="filters">
+    <a class="filter-pill <%= !category ? 'active' : '' %>" href="/listings">All</a>
+    <% categories.forEach(c => { %><a class="filter-pill <%= category === c ? 'active' : '' %>" href="/listings?category=<%= encodeURIComponent(c) %>"><%= c %></a><% }) %>
+    <form class="filter-form" action="/listings" method="GET">
+      <input type="hidden" name="search" value="<%= search %>"><input type="hidden" name="category" value="<%= category %>">
+      <select name="sort" aria-label="Sort stays"><option value="">Sort by</option><option value="price-asc" <%= sort==='price-asc'?'selected':'' %>>Price: low to high</option><option value="price-desc" <%= sort==='price-desc'?'selected':'' %>>Price: high to low</option></select>
+      <input class="price-mini" name="minPrice" type="number" min="0" value="<%= minPrice %>" placeholder="Min ₹" aria-label="Minimum price"><input class="price-mini" name="maxPrice" type="number" min="0" value="<%= maxPrice %>" placeholder="Max ₹" aria-label="Maximum price"><button class="filter-apply">Apply</button>
+    </form>
+  </div>
+  <% if (!allListings.length) { %>
+    <div class="empty"><div>⌂</div><h3>No stays found</h3><p>Try another destination, category or price range.</p><a class="btn primary" href="/listings">Clear filters</a></div>
+  <% } else { %>
+    <div class="listing-grid">
+      <% allListings.forEach(listing => { const image = listing.primaryImage; %>
+      <article class="listing-card">
+        <a href="/listings/<%= listing._id %>" class="card-link">
+          <div class="image-wrap"><img src="<%= listing.primaryImage %>" alt="<%= listing.title %>" loading="lazy"><span class="category-badge"><%= listing.category %></span></div>
+          <div class="card-body"><div class="location"><%= listing.location %>, <%= listing.country %></div><h3><%= listing.title %></h3><p><%= listing.description.length > 88 ? listing.description.slice(0,88) + '…' : listing.description %></p><div class="price"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong><span>/ night</span></div></div>
+        </a>
+        <% if (currentUser) { %><form action="/listings/<%= listing._id %>/favorite" method="POST" class="favorite-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="heart <%= favoriteIds.has(String(listing._id)) ? 'saved' : '' %>" title="Save stay" aria-label="Save stay"><%= favoriteIds.has(String(listing._id)) ? '♥' : '♡' %></button></form><% } else { %><a class="heart" href="/login" title="Log in to save" aria-label="Log in to save">♡</a><% } %>
+      </article>
+      <% }) %>
+    </div>
+    <% if (totalPages > 1) { %><div class="pagination"><% if(page>1){ %><a href="<%= paginationUrl(page-1) %>">← Previous</a><% } %><span>Page <strong><%= page %></strong> of <%= totalPages %></span><% if(page<totalPages){ %><a href="<%= paginationUrl(page+1) %>">Next →</a><% } %></div><% } %>
+  <% } %>
+</section>
+<section class="developer-strip">
+  <img class="developer-avatar" src="<%= developer.photo %>" alt="Kunal Sonawane">
+  <div><span class="eyebrow">BUILT BY</span><h2>Kunal Sonawane</h2><p>Full Stack Developer · MERN Stack · Node.js · React.js</p></div>
+  <a class="btn secondary" href="/about">Meet the developer →</a>
+</section>
+</main>
+<%- include('../partials/footer') %>
+</body></html>
